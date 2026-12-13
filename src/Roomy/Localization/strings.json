@@ -129,6 +129,46 @@
       "pt-BR": "Configurações"
     },
     {
+      "key": "Minimize",
+      "en": "Minimize",
+      "ru": "Свернуть",
+      "zh-Hans": "最小化",
+      "vi": "Thu nhỏ",
+      "pt-BR": "Minimizar"
+    },
+    {
+      "key": "Maximize",
+      "en": "Maximize",
+      "ru": "Развернуть",
+      "zh-Hans": "最大化",
+      "vi": "Phóng to",
+      "pt-BR": "Maximizar"
+    },
+    {
+      "key": "RestoreWindow",
+      "en": "Restore",
+      "ru": "Свернуть в окно",
+      "zh-Hans": "向下还原",
+      "vi": "Khôi phục",
+      "pt-BR": "Restaurar"
+    },
+    {
+      "key": "CloseWindow",
+      "en": "Close",
+      "ru": "Закрыть",
+      "zh-Hans": "关闭",
+      "vi": "Đóng",
+      "pt-BR": "Fechar"
+    },
+    {
+      "key": "ShowDetails",
+      "en": "Show details",
+      "ru": "Показать подробности",
+      "zh-Hans": "显示详细信息",
+      "vi": "Hiện chi tiết",
+      "pt-BR": "Mostrar detalhes"
+    },
+    {
       "key": "TooltipUpFolder",
       "en": "Up one folder",
       "ru": "На уровень выше",

@@ -41,7 +41,7 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <CheckBox Style="{StaticResource RoomyCheck}" IsChecked="{Binding IsSelected}" VerticalAlignment="Center"
+                <CheckBox Style="{StaticResource RoomyCheck}" IsChecked="{Binding IsSelected}" VerticalAlignment="Center" AutomationProperties.Name="{Binding Name}"
                           HorizontalAlignment="Left"
                           Visibility="{Binding Selectable, Converter={StaticResource VisIf}}" />
                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
@@ -73,7 +73,7 @@
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="44" />
                         </Grid.ColumnDefinitions>
-                        <CheckBox Style="{StaticResource RoomyCheck}" IsChecked="{Binding IsSelected}"
+                        <CheckBox Style="{StaticResource RoomyCheck}" IsChecked="{Binding IsSelected}" AutomationProperties.Name="{Binding Title}"
                                   VerticalAlignment="Center" HorizontalAlignment="Left"
                                   Visibility="{Binding CanSelect, Converter={StaticResource VisIf}}" />
                         <Border Grid.Column="1" Width="44" Height="44" CornerRadius="12" Background="{StaticResource Surface2Brush}">
@@ -99,7 +99,7 @@
                             <TextBlock Text="{Binding SafetyText}" FontSize="10.5" FontWeight="Bold" Foreground="{Binding BadgeFg}" />
                         </Border>
                         <Button Grid.Column="5" Style="{StaticResource IconButton}" HorizontalAlignment="Right"
-                                Content="{Binding ChevronGlyph}" Command="{Binding ToggleExpandCommand}"
+                                Content="{Binding ChevronGlyph}" Command="{Binding ToggleExpandCommand}" ToolTip="{x:Static loc:S.ShowDetails}"
                                 Visibility="{Binding HasDetails, Converter={StaticResource VisIf}}" />
                     </Grid>
 
@@ -113,7 +113,7 @@
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="38,6,0,6"
                                         Visibility="{Binding IsSettings, Converter={StaticResource VisIf}}">
-                                <Button Style="{StaticResource SecondaryButton}" Padding="14,8" Command="{Binding OpenSettingsCommand}">
+                                <Button Style="{StaticResource SecondaryButton}" Padding="14,8" Command="{Binding OpenSettingsCommand}" AutomationProperties.Name="{x:Static loc:S.RemoveWithWindows}">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE8A7;" Style="{StaticResource Icon}" FontSize="12" />
                                         <TextBlock Text="{x:Static loc:S.RemoveWithWindows}" Margin="8,0,0,0" />
@@ -125,7 +125,7 @@
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="38,6,0,6"
                                         Visibility="{Binding IsHibernation, Converter={StaticResource VisIf}}">
-                                <Button Style="{StaticResource SecondaryButton}" Padding="14,8" Command="{Binding TurnOffHibernationCommand}">
+                                <Button Style="{StaticResource SecondaryButton}" Padding="14,8" Command="{Binding TurnOffHibernationCommand}" AutomationProperties.Name="{x:Static loc:S.TurnOffHibernation}">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE7E8;" Style="{StaticResource Icon}" FontSize="12" />
                                         <TextBlock Text="{x:Static loc:S.TurnOffHibernation}" Margin="8,0,0,0" />
@@ -147,7 +147,7 @@
         </DataTemplate>
 
         <DataTemplate x:Key="SpaceRowTemplate">
-            <Button Style="{StaticResource RowButton}" Command="{Binding OpenCommand}">
+            <Button Style="{StaticResource RowButton}" Command="{Binding OpenCommand}" AutomationProperties.Name="{Binding Name}">
                 <Button.ContextMenu>
                     <ContextMenu Visibility="{Binding CanReveal, Converter={StaticResource VisIf}}">
                         <MenuItem Header="{x:Static loc:S.OpenInExplorer}" Command="{Binding RevealCommand}" />
@@ -209,10 +209,10 @@
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
                     <Button Style="{StaticResource ChromeButton}" Content="&#xE713;" ToolTip="{x:Static loc:S.TooltipSettings}"
-                            AutomationProperties.Name="Settings" Command="{Binding SettingsCommand}" />
-                    <Button Style="{StaticResource ChromeButton}" Content="&#xE921;" Click="Min_Click" />
-                    <Button x:Name="MaxButton" Style="{StaticResource ChromeButton}" Content="&#xE922;" Click="Max_Click" />
-                    <Button Style="{StaticResource CloseButton}" Content="&#xE8BB;" Click="Close_Click" />
+                            Command="{Binding SettingsCommand}" />
+                    <Button Style="{StaticResource ChromeButton}" Content="&#xE921;" ToolTip="{x:Static loc:S.Minimize}" Click="Min_Click" />
+                    <Button x:Name="MaxButton" Style="{StaticResource ChromeButton}" Content="&#xE922;" ToolTip="{x:Static loc:S.Maximize}" Click="Max_Click" />
+                    <Button Style="{StaticResource CloseButton}" Content="&#xE8BB;" ToolTip="{x:Static loc:S.CloseWindow}" Click="Close_Click" />
                 </StackPanel>
             </Grid>
 
@@ -290,7 +290,7 @@
                         </ItemsControl>
 
                         <StackPanel Orientation="Horizontal" Margin="0,30,0,0">
-                            <Button Style="{StaticResource PrimaryButton}" Command="{Binding ScanCommand}">
+                            <Button Style="{StaticResource PrimaryButton}" Command="{Binding ScanCommand}" AutomationProperties.Name="{x:Static loc:S.ScanMyPc}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="15" />
                                     <TextBlock Text="{x:Static loc:S.ScanMyPc}" Margin="10,0,0,0" VerticalAlignment="Center" />
@@ -456,7 +456,7 @@
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="›" Foreground="{StaticResource FaintBrush}" Margin="8,0" FontSize="13"
                                                                Visibility="{Binding ShowSeparator, Converter={StaticResource VisIf}}" />
-                                                    <Button Style="{StaticResource LinkButton}" Command="{Binding Command}">
+                                                    <Button Style="{StaticResource LinkButton}" Command="{Binding Command}" AutomationProperties.Name="{Binding Name}">
                                                         <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" />
                                                     </Button>
                                                 </StackPanel>
@@ -509,7 +509,7 @@
                                     <ItemsControl ItemsSource="{Binding BigFiles}">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <Button Style="{StaticResource RowButton}" Command="{Binding RevealCommand}" ToolTip="{x:Static loc:S.ShowInExplorer}">
+                                                <Button Style="{StaticResource RowButton}" Command="{Binding RevealCommand}" ToolTip="{x:Static loc:S.ShowInExplorer}" AutomationProperties.Name="{Binding Name}">
                                                     <Grid Height="52" Margin="10,0">
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="*" />
@@ -541,7 +541,7 @@
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                                 <Button Style="{StaticResource SecondaryButton}" Content="{x:Static loc:S.ScanAgain}" Command="{Binding ScanCommand}" Margin="0,0,10,0" />
-                                <Button Style="{StaticResource PrimaryButton}" Command="{Binding CleanCommand}">
+                                <Button Style="{StaticResource PrimaryButton}" Command="{Binding CleanCommand}" AutomationProperties.Name="{Binding CleanButtonText}">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE74D;" Style="{StaticResource Icon}" FontSize="14" />
                                         <TextBlock Text="{Binding CleanButtonText}" Margin="10,0,0,0" VerticalAlignment="Center" />
@@ -607,7 +607,7 @@
                                    TextAlignment="Center" Margin="0,14,0,0" Visibility="{Binding HasSkipped, Converter={StaticResource VisIf}}" />
 
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,26,0,0">
-                            <Button Style="{StaticResource PrimaryButton}" Command="{Binding ShareCommand}">
+                            <Button Style="{StaticResource PrimaryButton}" Command="{Binding ShareCommand}" AutomationProperties.Name="{x:Static loc:S.ShareResult}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE72D;" Style="{StaticResource Icon}" FontSize="14" />
                                     <TextBlock Text="{x:Static loc:S.ShareResult}" Margin="10,0,0,0" VerticalAlignment="Center" />

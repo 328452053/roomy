@@ -55,6 +55,21 @@ public static class S
     /// <summary>Settings</summary>
     public static string TooltipSettings => Loc.Get("TooltipSettings");
 
+    /// <summary>Minimize</summary>
+    public static string Minimize => Loc.Get("Minimize");
+
+    /// <summary>Maximize</summary>
+    public static string Maximize => Loc.Get("Maximize");
+
+    /// <summary>Restore</summary>
+    public static string RestoreWindow => Loc.Get("RestoreWindow");
+
+    /// <summary>Close</summary>
+    public static string CloseWindow => Loc.Get("CloseWindow");
+
+    /// <summary>Show details</summary>
+    public static string ShowDetails => Loc.Get("ShowDetails");
+
     /// <summary>Up one folder</summary>
     public static string TooltipUpFolder => Loc.Get("TooltipUpFolder");
 

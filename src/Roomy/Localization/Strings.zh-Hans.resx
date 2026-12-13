@@ -52,6 +52,21 @@
   <data name="TooltipSettings" xml:space="preserve">
     <value>设置</value>
   </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>最小化</value>
+  </data>
+  <data name="Maximize" xml:space="preserve">
+    <value>最大化</value>
+  </data>
+  <data name="RestoreWindow" xml:space="preserve">
+    <value>向下还原</value>
+  </data>
+  <data name="CloseWindow" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="ShowDetails" xml:space="preserve">
+    <value>显示详细信息</value>
+  </data>
   <data name="TooltipUpFolder" xml:space="preserve">
     <value>上一级文件夹</value>
   </data>

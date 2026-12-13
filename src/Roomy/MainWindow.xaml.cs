@@ -100,6 +100,7 @@ public partial class MainWindow : Window
     {
         Root.Margin = WindowState == WindowState.Maximized ? new Thickness(7) : new Thickness(0);
         MaxButton.Content = WindowState == WindowState.Maximized ? "" : "";
+        MaxButton.ToolTip = WindowState == WindowState.Maximized ? S.RestoreWindow : S.Maximize;
     }
 
     void Min_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
