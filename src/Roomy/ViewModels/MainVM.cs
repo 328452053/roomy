@@ -431,6 +431,8 @@ public sealed class MainVM : ObservableObject
         ConfirmTitle = title;
         ConfirmBody = body;
         ConfirmYesText = yes;
+        // A question still waiting for an answer counts as "no", so its caller isn't left waiting forever.
+        _confirm?.TrySetResult(false);
         _confirm = new TaskCompletionSource<bool>();
         ConfirmVisible = true;
         return _confirm.Task;

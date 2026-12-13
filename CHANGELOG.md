@@ -4,6 +4,7 @@
 
 - **Space map says what big virtual disks are.** In Biggest files, Docker's disk, WSL distro disks (like *Ubuntu (WSL) disk*) and Hyper-V checkpoints now say what they are and where to manage them, instead of just a folder path. Roomy still never deletes or shrinks them. Thanks to [@WinTuner](https://github.com/WinTuner) ([#28](https://github.com/krezio/roomy/pull/28)).
 - **Fixed: sizes just under 1 GB showed as "1024 MB".** They now show as *1 GB*.
+- **Fixed: the confirm dialog could be skipped with the keyboard.** Tab could reach the buttons behind it, and Esc didn't cancel. While it's open it's now the only thing you can use, Cancel has focus, and Esc closes it. Thanks to [@yg-roomy](https://github.com/yg-roomy) for spotting it ([#29](https://github.com/krezio/roomy/pull/29)).
 
 ## 0.1.8
 

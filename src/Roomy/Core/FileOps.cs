@@ -62,8 +62,10 @@ public static class FileOps
 
     /// <summary>
     /// Deletes a file, or the contents of a folder (the folder itself stays).
-    /// Files that are in use are skipped, never forced. Nothing is reached through a junction or
-    /// symlink, wherever it sits in the path, and every delete is checked against the file's real location.
+    /// Files that are in use are skipped, never forced. The exception is a file whose app opened it with
+    /// delete sharing: that one is removed, and its space comes back once the app closes it.
+    /// Nothing is reached through a junction or symlink, wherever it sits in the path, and every delete
+    /// is checked against the file's real location.
     /// </summary>
     public static DeleteResult Delete(string path, TimeSpan? minAge, CancellationToken ct = default)
     {

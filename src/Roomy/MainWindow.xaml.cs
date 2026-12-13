@@ -33,6 +33,12 @@ public partial class MainWindow : Window
     void OnVmChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(MainVM.State)) ShowView(_vm.State, animate: true);
+        else if (e.PropertyName == nameof(MainVM.ConfirmVisible))
+        {
+            // While the dialog is open it's the only thing you can use. Focus starts on Cancel, never on the delete button.
+            MainContent.IsEnabled = !_vm.ConfirmVisible;
+            if (_vm.ConfirmVisible) ConfirmNoButton.Focus();
+        }
         else if (e.PropertyName == nameof(MainVM.ToastVisible))
             ToastHost.BeginAnimation(OpacityProperty,
                 new DoubleAnimation(_vm.ToastVisible ? 1 : 0, TimeSpan.FromMilliseconds(220)));
