@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.9
 
 - **Space map says what big virtual disks are.** In Biggest files, Docker's disk, WSL distro disks (like *Ubuntu (WSL) disk*) and Hyper-V checkpoints now say what they are and where to manage them, instead of just a folder path. Roomy still never deletes or shrinks them. Thanks to [@WinTuner](https://github.com/WinTuner) ([#28](https://github.com/krezio/roomy/pull/28)).
 - **Fixed: sizes just under 1 GB showed as "1024 MB".** They now show as *1 GB*.
